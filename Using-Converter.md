@@ -56,6 +56,8 @@ Of course, it is also permissible to use non-unity quantities for both units.
 ### Editing Units
 TODO: insert image
 
+TODO:  What if the expression is too complicated?
+
 Existing units may be edited by selecting the desired group from the **Visible Groups** list, then double-clicking on the desired unit.  Editing units is very similar to [adding units,](https://github.com/KerryL/Converter/wiki/Using-Converter#adding-units) although only the quantity text boxes may be edited.  To change the name of either unit or to delete a unit, the user will need to [edit the conversions.xml file directly](https://github.com/KerryL/Converter/wiki/Using-Converter#advanced).
 
 ## Advanced
@@ -66,14 +68,27 @@ All of the conversion information is stored in _conversions.xml_, which must be 
 ### XML Format
 There are three XML tags used to describe the conversions:
 * CONVSERSIONS
+
 This is the root node, and as with all XML documents, there must be exactly one of these tags, and it must encapsulate the entire body of the document.
 
 * GROUP
 
+Groups are used to organize the conversions into sets that match the groups defined within the application.  The **NAME** attribute defines the name that will be displayed for the group in the application, and follows the same rules for group names described in [Adding Groups,](https://github.com/KerryL/Converter/wiki/Using-Converter#adding-groups) above.  The **DISPLAY** attribute can take values of either 0 or 1, and corresponds to [the state of the check boxes in the **Visible Groups** list box in the options dialog.](https://github.com/KerryL/Converter/wiki/Using-Converter#options-dialog)
+
 * EQUIV
 
+While the application presents the user with a list of units in each category, the conversions.xml file actually contains a set of conversions, or equivalences, for each group.  Also unlike the scheme described in [Adding Units,](https://github.com/KerryL/Converter/wiki/Using-Converter#adding-units) a single equation is used here to describe the relation, instead of two quantity values.  This permits conversions that do not fit the x = a * y form.  **A_UNIT** is the name of the the first unit, **B_UNIT** is the name of the second unit, and **RELATION** contains the equation.  Each **RELATION** must have an equals sign with "a" on one side and "b" on the other.
+
 ### Pitfalls
-alphabetical order?
+There are several things that can make editing conversions.xml go badly.
+
+Conversions are not defined between every unit in a group and every other unit in the group.  For example, in the conversions.xml on the files page, conversions are defined for _Hour_ to _Day_ and _Minute_ to _Hour_, but not _Minute_ to _Day_.  So when a user requests a conversion from _Minute_ to _Day_, Converter is actually converting from _Minute_ to _Hour_ and the _Hour_ to _Day_.  Two things can break this process:
+
+* Changing the name of a unit in the path
+
+If the user decides that instead of _Day_, the units should be called _Foobar_ and renames all occurrences of _Day_ to _Foobar_ in the _Time_ group, then there are no issues - BUT, if even one occurrence is missed, it can break the chain of conversions, and it may no longer be possible to convert _Minute_ to _Day_.
+
+* ss
 
 ### Adding Non-Scaling Conversions
 
