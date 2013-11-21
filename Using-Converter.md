@@ -4,7 +4,7 @@
 * [Advanced](Using-Converter#advanced)
 
 ## Main Screen
-TODO:  Insert image
+![Main Screen](http://i.imgur.com/E5PFBR2.png)
 
 This is the main screen in Converter.  Here, you can select categories using the tabs at the top of the window, then select the units to convert from on the left, and the units to convert to on the right.  As you enter a value in the input text box, the output value is updated to reflect that value converted into your specified units.
 
@@ -15,7 +15,7 @@ The **Options** button displays [the Options dialog](Using-Converter#options-dia
 The **Clipboard** button copies the output value to the clipboard.
 
 ## Options Dialog
-TODO:  Insert image
+![Options Dialog](http://i.imgur.com/p73jkwf.png)
 
 The options dialog allows the user to specify which unit groups should be displayed on the main screen by checking or unchecking the groups listed in the **Visible Groups** list box.
 
@@ -33,7 +33,7 @@ To add a group, click on the **New Group** button.  A dialog will prompt you to 
 After clicking OK, you will be prompted to create the first conversion for the new group.  This process is very similar to [adding a new unit to an existing group,](Using-Converter#adding-units) except that you are required to type in the name of the second unit in addition to the first.
 
 ### Adding Units
-TODO:  insert image
+![Add Unit Dialog](http://i.imgur.com/r5pbaVP.png)
 
 To add a new unit to a group, select the desired group in the **Visible Groups** list, then click the **New Unit** button.  A dialog will appear that will allow you to define your new unit.
 
@@ -54,7 +54,7 @@ With only a single conversion factor text box, one of the above conversion facto
 Of course, it is also permissible to use non-unity quantities for both units.
 
 ### Editing Units
-TODO: insert image
+![Edit Unit Dialog](http://i.imgur.com/RXBmCtT.png)
 
 TODO:  What if the expression is too complicated?
 
