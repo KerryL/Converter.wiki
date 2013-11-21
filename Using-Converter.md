@@ -67,16 +67,14 @@ All of the conversion information is stored in _conversions.xml_, which must be 
 
 ### XML Format
 There are three XML tags used to describe the conversions:
-* CONVSERSIONS
 
+#### CONVSERSIONS
 This is the root node, and as with all XML documents, there must be exactly one of these tags, and it must encapsulate the entire body of the document.
 
-* GROUP
-
+#### GROUP
 Groups are used to organize the conversions into sets that match the groups defined within the application.  The **NAME** attribute defines the name that will be displayed for the group in the application, and follows the same rules for group names described in [Adding Groups,](https://github.com/KerryL/Converter/wiki/Using-Converter#adding-groups) above.  The **DISPLAY** attribute can take values of either 0 or 1, and corresponds to [the state of the check boxes in the **Visible Groups** list box in the options dialog.](https://github.com/KerryL/Converter/wiki/Using-Converter#options-dialog)
 
 #### EQUIV
-
 While the application presents the user with a list of units in each category, the conversions.xml file actually contains a set of conversions, or equivalences, for each group.  Also unlike the scheme described in [Adding Units,](https://github.com/KerryL/Converter/wiki/Using-Converter#adding-units) a single equation is used here to describe the relation, instead of two quantity values.  This permits conversions that do not fit the x = a * y form.  **A_UNIT** is the name of the the first unit, **B_UNIT** is the name of the second unit, and **RELATION** contains the equation.  Each **RELATION** must have an equals sign with "a" on one side and "b" on the other.
 
 ### Pitfalls
