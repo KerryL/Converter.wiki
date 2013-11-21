@@ -47,17 +47,36 @@ The name of the first unit may not match any existing unit in the group.  Unless
 
 The primary reason for providing two quantity text boxes instead of a single box for "conversion factor," is that we want conversion factors to be as easy to enter and check as possible, without consideration for the order in which new units are added.
 
-For example, if one were adding units of _Day_ to the _Time_ group, in terms of the existing unit _Hour_, one would enter "Day" for the name of the new unit, "24" for the quantity of unit 2, and then select "Hour" in the combo box on the left.  The default value of "1" in the text box specifying the quantity of unit 1 may be left untouched.
+For example, if one were adding units of _Day_ to the _Time_ group, in terms of the existing unit _Hour_, one would enter "Day" for the name of the new unit, "24" for the quantity of unit 2, and then select "Hour" in the combo box on the left.  The default value of "1" in the text box specifying the quantity of unit 1 may be left untouched.  If instead, the unit _Day_ already existed, and one were adding _Hour_ in terms of _Day_, it would be just as easy.  And next year, when there's a question about how the conversion was entered, looking at this dialog makes it very easy to confirm that the conversion is correct.
 
-Accuracy of conversions, etc.
-Good practice rule for defining new units:
-`Whenever possible, use integer quantities`
+With only a single conversion factor text box, one of the above conversion factors would have been 1/24, or 0.0416666666....  This is more difficult to verify, and may actually contribute to less accurate conversions, as a result of rounding errors while reading the value from file and the possibility that the user did not specify exactly the maximum number of digits allowed by the software.  Thus, Good Practice for defining new units is that **Whenever possible, unit quantities should be entered as integers.**
+
+Of course, it is also permissible to use non-unity quantities for both units.
 
 ### Editing Units
+TODO: insert image
+
+Existing units may be edited by selecting the desired group from the **Visible Groups** list, then double-clicking on the desired unit.  Editing units is very similar to [adding units,](https://github.com/KerryL/Converter/wiki/Using-Converter#adding-units) although only the quantity text boxes may be edited.  To change the name of either unit or to delete a unit, the user will need to [edit the conversions.xml file directly](https://github.com/KerryL/Converter/wiki/Using-Converter#advanced).
 
 ## Advanced
-TODO:  Discuss direct modification of the conversions.xml file
-fixing misspellings
-deleting conversions
-backup first!
-adding more complex conversions (like temperatures)
+Whenever possible, it is best to make modifications to the conversion definitions by using the methods described above.  There are cases, however, where the built-in methods do not provide the means to achieve the desired result.
+
+All of the conversion information is stored in _conversions.xml_, which must be located in the same directory as the executable file.  Before editing the conversion.xml file, it is highly recommended that a backup copy is created.  There are a number of possible pitfalls (discussed below), and it is good to have the conversions backed up, just in case.
+
+### XML Format
+There are three XML tags used to describe the conversions:
+* CONVSERSIONS
+This is the root node, and as with all XML documents, there must be exactly one of these tags, and it must encapsulate the entire body of the document.
+
+* GROUP
+
+* EQUIV
+
+### Pitfalls
+alphabetical order?
+
+### Adding Non-Scaling Conversions
+
+### Fixing Misspellings
+
+### Deleting Units
