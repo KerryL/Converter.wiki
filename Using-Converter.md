@@ -35,9 +35,29 @@ After clicking OK, you will be prompted to create the first conversion for the n
 ### Adding Units
 TODO:  insert image
 
+To add a new unit to a group, select the desired group in the **Visible Groups** list, then click the **New Unit** button.  A dialog will appear that will allow you to define your new unit.
 
+There are four important fields on this dialog:
+* Quantity of unit 1 text box
+* Name of unit 1 text box
+* Quantity of unit 2 text box
+* Name of unit 2 combo box
+
+The name of the first unit may not match any existing unit in the group.  Unless you are defining the first conversion for a new group, the combo box at the right will not allow you to specify a unit name that does not already exist.  This will ensure that Converter can convert from your new unit to every other unit in the group, without asking you to explicitly define these conversions.  You can insert unicode characters representing integer exponents by using the buttons provided in the lower left of the dialog.
+
+The primary reason for providing two quantity text boxes instead of a single box for "conversion factor," is that we want conversion factors to be as easy to enter and check as possible, without consideration for the order in which new units are added.
+
+For example, if one were adding units of _Day_ to the _Time_ group, in terms of the existing unit _Hour_, one would enter "Day" for the name of the new unit, "24" for the quantity of unit 2, and then select "Hour" in the combo box on the left.  The default value of "1" in the text box specifying the quantity of unit 1 may be left untouched.
+
+Accuracy of conversions, etc.
+Good practice rule for defining new units:
+`Whenever possible, use integer quantities`
 
 ### Editing Units
 
 ## Advanced
 TODO:  Discuss direct modification of the conversions.xml file
+fixing misspellings
+deleting conversions
+backup first!
+adding more complex conversions (like temperatures)
