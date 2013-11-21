@@ -1,6 +1,6 @@
-# Table of Contents
-* [[https://github.com/KerryL/Converter/wiki/Using-Converter#main-screen]]
-* [[https://github.com/KerryL/Converter/wiki/Using-Converter#options-dialog]]
+### Table of Contents
+* [Main Screen](https://github.com/KerryL/Converter/wiki/Using-Converter#main-screen)
+* [Options Dialog](https://github.com/KerryL/Converter/wiki/Using-Converter#options-dialog)
 
 ## Main Screen
 TODO:  Insert image
