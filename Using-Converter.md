@@ -75,7 +75,7 @@ This is the root node, and as with all XML documents, there must be exactly one 
 
 Groups are used to organize the conversions into sets that match the groups defined within the application.  The **NAME** attribute defines the name that will be displayed for the group in the application, and follows the same rules for group names described in [Adding Groups,](https://github.com/KerryL/Converter/wiki/Using-Converter#adding-groups) above.  The **DISPLAY** attribute can take values of either 0 or 1, and corresponds to [the state of the check boxes in the **Visible Groups** list box in the options dialog.](https://github.com/KerryL/Converter/wiki/Using-Converter#options-dialog)
 
-* EQUIV
+#### EQUIV
 
 While the application presents the user with a list of units in each category, the conversions.xml file actually contains a set of conversions, or equivalences, for each group.  Also unlike the scheme described in [Adding Units,](https://github.com/KerryL/Converter/wiki/Using-Converter#adding-units) a single equation is used here to describe the relation, instead of two quantity values.  This permits conversions that do not fit the x = a * y form.  **A_UNIT** is the name of the the first unit, **B_UNIT** is the name of the second unit, and **RELATION** contains the equation.  Each **RELATION** must have an equals sign with "a" on one side and "b" on the other.
 
@@ -85,13 +85,24 @@ There are several things that can make editing conversions.xml go badly.
 Conversions are not defined between every unit in a group and every other unit in the group.  For example, in the conversions.xml on the files page, conversions are defined for _Hour_ to _Day_ and _Minute_ to _Hour_, but not _Minute_ to _Day_.  So when a user requests a conversion from _Minute_ to _Day_, Converter is actually converting from _Minute_ to _Hour_ and the _Hour_ to _Day_.  Two things can break this process:
 
 * Changing the name of a unit in the path
+* Removing a conversion in the path
 
 If the user decides that instead of _Day_, the units should be called _Foobar_ and renames all occurrences of _Day_ to _Foobar_ in the _Time_ group, then there are no issues - BUT, if even one occurrence is missed, it can break the chain of conversions, and it may no longer be possible to convert _Minute_ to _Day_.
 
-* ss
+Similarly, if the user decides that _Minute_ should no longer be in the group, the user must conversions defined to or from _Minute_ are leafs in the group's spanning tree.  If they are not leafs, additional conversions will be required to ensure that all nodes can be reached from all other nodes (i.e. the conversions defined in the group must define a proper spanning tree after conversions involving _Minute_ are removed).
+
+Generally, editing **RELATION** attributes is safe, but one must be very careful when performing other tasks.
+
+### Changing the Ordering of Groups
+When using Converter to add new groups, the groups are always added to conversions.xml so that groups appear in alphabetical order.  The order in which groups appear in conversions.xml is the same order that they will appear in Converter.  It is permissible to re-order groups if desired, although it is not recommended.
 
 ### Adding Non-Scaling Conversions
+Adding conversions that do not fit the form of x = a * b is possible by editing the **RELATION** attribute of a conversion.  It is recommended that the conversion be created using the [options dialog](https://github.com/KerryL/Converter/wiki/Using-Converter#options-dialog) and then edited in conversions.xml, rather than creating the entire conversion by hand.  See the _Temperature_ group for examples of non-scaling conversions.
+
+It is possible to create a conversion that is too simple for Converter's interpreter to understand.  When this happens, a warning dialog will appear.  It is recommended that _a_ and _b_ appear exactly once and appear on opposite sides of the equals sign in the **RELATION** attribute.
 
 ### Fixing Misspellings
+As described above, unit names may be changed, as long a care is taken to change every occurrence of the unit name within a group's **EQUIV** tags.
 
 ### Deleting Units
+Removing units from the list is one of the most difficult operations to perform in conversions.xml.  It is not recommended that this is done unless the user is sure that the **EQUIV** tag being removed corresponds to a leaf node.
