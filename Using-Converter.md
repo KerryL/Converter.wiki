@@ -1,7 +1,7 @@
 ### Table of Contents
-* [Main Screen](https://github.com/KerryL/Converter/wiki/Using-Converter#main-screen)
-* [Options Dialog](https://github.com/KerryL/Converter/wiki/Using-Converter#options-dialog)
-* [Advanced](https://github.com/KerryL/Converter/wiki/Using-Converter#advanced)
+* [Main Screen](Using-Converter#main-screen)
+* [Options Dialog](Using-Converter#options-dialog)
+* [Advanced](Using-Converter#advanced)
 
 ## Main Screen
 TODO:  Insert image
@@ -10,7 +10,7 @@ This is the main screen in Converter.  Here, you can select categories using the
 
 The **Swap** button inverts your selections for input and output units.
 
-The **Options** button displays [the Options dialog](https://github.com/KerryL/Converter/wiki/Using-Converter#options-dialog).
+The **Options** button displays [the Options dialog](Using-Converter#options-dialog).
 
 The **Clipboard** button copies the output value to the clipboard.
 
@@ -19,18 +19,18 @@ TODO:  Insert image
 
 The options dialog allows the user to specify which unit groups should be displayed on the main screen by checking or unchecking the groups listed in the **Visible Groups** list box.
 
-Users can [create new groups](https://github.com/KerryL/Converter/wiki/Using-Converter#adding-groups) by clicking on the **New Group** button.
+Users can [create new groups](Using-Converter#adding-groups) by clicking on the **New Group** button.
 
-Users can [create new units](https://github.com/KerryL/Converter/wiki/Using-Converter#adding-units) within the selected group by clicking on the **New Unit** button.
+Users can [create new units](Using-Converter#adding-units) within the selected group by clicking on the **New Unit** button.
 
-Users can [edit existing units](https://github.com/KerryL/Converter/wiki/Using-Converter#editing-units) within the selected group by double-clicking on the unit in the **Units** list.
+Users can [edit existing units](Using-Converter#editing-units) within the selected group by double-clicking on the unit in the **Units** list.
 
 Changes are not applied until the user clicks the **OK** button, so if at any time it is desired to leave the dialog without enacting any changes, the user may click the **Cancel** button.
 
 ### Adding Groups
 To add a group, click on the **New Group** button.  A dialog will prompt you to enter the name of the group.  A valid name is any string that does not already name an existing group.
 
-After clicking OK, you will be prompted to create the first conversion for the new group.  This process is very similar to [adding a new unit to an existing group,](https://github.com/KerryL/Converter/wiki/Using-Converter#adding-units) except that you are required to type in the name of the second unit in addition to the first.
+After clicking OK, you will be prompted to create the first conversion for the new group.  This process is very similar to [adding a new unit to an existing group,](Using-Converter#adding-units) except that you are required to type in the name of the second unit in addition to the first.
 
 ### Adding Units
 TODO:  insert image
@@ -58,7 +58,7 @@ TODO: insert image
 
 TODO:  What if the expression is too complicated?
 
-Existing units may be edited by selecting the desired group from the **Visible Groups** list, then double-clicking on the desired unit.  Editing units is very similar to [adding units,](https://github.com/KerryL/Converter/wiki/Using-Converter#adding-units) although only the quantity text boxes may be edited.  To change the name of either unit or to delete a unit, the user will need to [edit the conversions.xml file directly](https://github.com/KerryL/Converter/wiki/Using-Converter#advanced).
+Existing units may be edited by selecting the desired group from the **Visible Groups** list, then double-clicking on the desired unit.  Editing units is very similar to [adding units,](Using-Converter#adding-units) although only the quantity text boxes may be edited.  To change the name of either unit or to delete a unit, the user will need to [edit the conversions.xml file directly](Using-Converter#advanced).
 
 ## Advanced
 Whenever possible, it is best to make modifications to the conversion definitions by using the methods described above.  There are cases, however, where the built-in methods do not provide the means to achieve the desired result.
@@ -72,10 +72,10 @@ There are three XML tags used to describe the conversions:
 This is the root node, and as with all XML documents, there must be exactly one of these tags, and it must encapsulate the entire body of the document.
 
 #### GROUP
-Groups are used to organize the conversions into sets that match the groups defined within the application.  The **NAME** attribute defines the name that will be displayed for the group in the application, and follows the same rules for group names described in [Adding Groups,](https://github.com/KerryL/Converter/wiki/Using-Converter#adding-groups) above.  The **DISPLAY** attribute can take values of either 0 or 1, and corresponds to [the state of the check boxes in the **Visible Groups** list box in the options dialog.](https://github.com/KerryL/Converter/wiki/Using-Converter#options-dialog)
+Groups are used to organize the conversions into sets that match the groups defined within the application.  The **NAME** attribute defines the name that will be displayed for the group in the application, and follows the same rules for group names described in [Adding Groups,](Using-Converter#adding-groups) above.  The **DISPLAY** attribute can take values of either 0 or 1, and corresponds to [the state of the check boxes in the **Visible Groups** list box in the options dialog.](Using-Converter#options-dialog)
 
 #### EQUIV
-While the application presents the user with a list of units in each category, the conversions.xml file actually contains a set of conversions, or equivalences, for each group.  Also unlike the scheme described in [Adding Units,](https://github.com/KerryL/Converter/wiki/Using-Converter#adding-units) a single equation is used here to describe the relation, instead of two quantity values.  This permits conversions that do not fit the x = a * y form.  **A_UNIT** is the name of the the first unit, **B_UNIT** is the name of the second unit, and **RELATION** contains the equation.  Each **RELATION** must have an equals sign with "a" on one side and "b" on the other.
+While the application presents the user with a list of units in each category, the conversions.xml file actually contains a set of conversions, or equivalences, for each group.  Also unlike the scheme described in [Adding Units,](Using-Converter#adding-units) a single equation is used here to describe the relation, instead of two quantity values.  This permits conversions that do not fit the x = a * y form.  **A_UNIT** is the name of the the first unit, **B_UNIT** is the name of the second unit, and **RELATION** contains the equation.  Each **RELATION** must have an equals sign with "a" on one side and "b" on the other.
 
 ### Pitfalls
 There are several things that can make editing conversions.xml go badly.
@@ -95,7 +95,7 @@ Generally, editing **RELATION** attributes is safe, but one must be very careful
 When using Converter to add new groups, the groups are always added to conversions.xml so that groups appear in alphabetical order.  The order in which groups appear in conversions.xml is the same order that they will appear in Converter.  It is permissible to re-order groups if desired, although it is not recommended.
 
 ### Adding Non-Scaling Conversions
-Adding conversions that do not fit the form of x = a * b is possible by editing the **RELATION** attribute of a conversion.  It is recommended that the conversion be created using the [options dialog](https://github.com/KerryL/Converter/wiki/Using-Converter#options-dialog) and then edited in conversions.xml, rather than creating the entire conversion by hand.  See the _Temperature_ group for examples of non-scaling conversions.
+Adding conversions that do not fit the form of x = a * b is possible by editing the **RELATION** attribute of a conversion.  It is recommended that the conversion be created using the [options dialog](Using-Converter#options-dialog) and then edited in conversions.xml, rather than creating the entire conversion by hand.  See the _Temperature_ group for examples of non-scaling conversions.
 
 It is possible to create a conversion that is too simple for Converter's interpreter to understand.  When this happens, a warning dialog will appear.  It is recommended that _a_ and _b_ appear exactly once and appear on opposite sides of the equals sign in the **RELATION** attribute.
 
