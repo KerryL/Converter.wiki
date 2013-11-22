@@ -8,4 +8,4 @@ Convert was inspired by [Josh Madison's Convert application](http://joshmadison.
 
 The [user's guide can be found here](https://github.com/KerryL/Converter/wiki/Using-Converter).
 
-The current stable version is 1.1.  For instructions on compiling, please see the [developers](https://github.com/KerryL/Converter/wiki/Developers) page.
+The current stable version is 1.2.  For instructions on compiling, please see the [developers](https://github.com/KerryL/Converter/wiki/Developers) page.
