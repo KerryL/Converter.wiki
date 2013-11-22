@@ -1,3 +1,7 @@
+## Getting the source
+Unless you're new to GitHub, you probably know what to do here.  It's easy:
+`$ git clone https://github.com/KerryL/Converter.git`
+
 ## Prerequisites
 Converter depends on only one 3rd party library:
 * [wxWidgets](http://wxwidgets.org/) (currently using v2.8.12, although anything after 2.8.0 should work OK)
@@ -24,12 +28,12 @@ Another gotcha, is that Converter was built with MSVC++ 2010.  wxWidgets doesn't
 
 As for actually building wxWidgets, the [guide at the wxWidgets wiki](http://wiki.wxwidgets.org/Microsoft_Visual_C%2B%2B_Guide) is pretty good.
 
-After getting wxWidgets built, you'll need to define an environment variable _WXWIN_ pointing to your root wxWidgets directory.  To do this, go to the **Property Manager** tab (bottom of Solution Explorer, by default), expand the project and a configuration (either one works), then right-click on **Microsoft.Cpp.Win32.User** and choose **Properties**.  Go to **User Macros**, click **Add Macro**, and define **WXWIN** to point to the location of your wxWidgets directory.  Be sure to check **Set this macro as an environment variable in the build environment** before clicking OK.
+After getting wxWidgets built, you'll need to define an environment variable _WXWIN_ pointing to your root wxWidgets directory.  To do this, go to the _Property Manager_ tab (bottom of Solution Explorer, by default), expand the project and a configuration (either one works), then right-click on _Microsoft.Cpp.Win32.User_ and choose _Properties_.  Go to _User Macros_, click _Add Macro_, and define _WXWIN_ to point to the location of your wxWidgets directory.  Be sure to check _Set this macro as an environment variable in the build environment_ before clicking OK.
 
 Now you're ready to [build Converter](Developers#Building).
 
 ### Linux
-Assuming you're using the gnu toolchain, and it is already set up, you just need to install the wxWidgets libraries and headers for your system.  If you're using Debian or Ubuntu, this is easy, just run
+Assuming you're using the GNU toolchain, and it is already set up, you just need to install the wxWidgets libraries and headers for your system.  If you're using Debian or Ubuntu, this is easy, just run
 
 `$ sudo apt-get install libwxgtk2.8-dev libwxgtk2.8-dbg`
 
@@ -40,10 +44,9 @@ You can move on to [building Converter](Developers#Building).
 ### Mac
 Currently not supported - but it might not take much to get it working!  If you're interested in porting to Mac, let me know.
 
-## Getting the source
-Unless you're new to GitHub, you probably know what to do here.  It's easy:
-`$ git clone https://github.com/KerryL/Converter.git`
-
 ## Building
 ### Windows
+If you're at all familiar with MSVC++, building on Windows should be a snap.  Just select your desired configuration, and build.  Compiling and linking should complete without any warnings.  You'll need to move the _conversions.xml_ file into the same directory as the binary before running.
+
 ### Linux
+There is a _makefile_ and a _makfile.inc_ included in the repository.  These are set up to use the GNU toolchain.  Just type _make_ to build and _make clean_ to clean.  Compiling and liking should complete without any warnings.  By default, the object files will be put in _.obj/_ and the binary will be put in _bin/_.  You'll need to move the _conversions.xml_ file into the same directory as the binary before running.
