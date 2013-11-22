@@ -10,9 +10,9 @@ Converter will work with either the ANSI or unicode builds of wxWidgets.
 If building Converter without modifying the project configuration, the relationships shown in the following table need to be observed:
 
 Converter Configuration | wxWidgets Configuration | MSVC Runtime Library
-------------------------------------------------------------------------
-Release | Unicode Release | Multi-threaded (/MT)
-Debug | DLL Unicode Debug | Multi-threaded Debug DLL (/MDd)
+------------------------|-------------------------|---------------------
+Release                 | Unicode Release         | Multi-threaded (/MT)
+Debug                   | DLL Unicode Debug       | Multi-threaded Debug DLL (/MDd)
 
 Note that the ANSI (non-unicode) versions will work as well, but using them will necessitate changing the specified libraries in Converter's property pages.  Also, the preprocesser flag _UNICODE_ will need to be removed in the property pages.
 
