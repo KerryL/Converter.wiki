@@ -42,7 +42,7 @@ If you're new to Linux development, the following steps will get your system set
 With recent versions of Ubuntu, I haven't had much luck with the pre-built packages (or they don't exist), so I always end up building wxWidgets from source.  If starting from a fresh install of Ubuntu, the entire process took about 30 minutes on a modest machine.  Here are the required steps to accomplish this:
 
 1. Download the [source tarball here](http://wxwidgets.org/downloads/) (2.8.12 or 3.0.0 should both work fine).
-2.  Extract the tarball to your location of choice:
+2.  Extract the tarball to your location of choice, then build and install the libraries and development files:
 ```
 $ tar -xjf wxWidgets-3.0.0.tar.bz2
 $ cd wxWidgets-3.0.0
