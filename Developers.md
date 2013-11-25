@@ -64,3 +64,6 @@ If you're at all familiar with MSVC++, building on Windows should be a snap.  Ju
 
 ### Linux
 There is a _makefile_ and a _makfile.inc_ included in the repository.  These are set up to use the GNU toolchain.  Just type _make_ to build and _make clean_ to clean.  Compiling and liking should complete without any warnings.  By default, the object files will be put in _.obj/_ and the binary will be put in _bin/_.  You'll need to move the _conversions.xml_ file into the same directory as the binary before running.
+
+In order to execute Converter on my system, I had to edit my ~/.bashrc file to include the following:
+`export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib`
