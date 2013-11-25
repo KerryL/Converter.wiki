@@ -45,17 +45,11 @@ With recent versions of Ubuntu, I haven't had much luck with the pre-built packa
 2.  Extract the tarball to your location of choice:
 ```
 $ tar -xjf wxWidgets-3.0.0.tar.bz2
-
 $ cd wxWidgets-3.0.0
-
 $ mkdir gtk-build
-
 $ cd gtk-build
-
 $ ../configure
-
 $ make
-
 $ sudo make install
 ```
 
