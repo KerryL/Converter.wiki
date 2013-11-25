@@ -34,13 +34,22 @@ Now you're ready to [build Converter](Developers#Building).
 
 ### Linux
 
-Assuming you're using the GNU toolchain, and it is already set up, you just need to install the wxWidgets libraries and headers for your system.  If you're using Debian or Ubuntu, this is easy, just run
+#### Beginners
+If you're new to Linux development, the following steps will get your system set up to build Converter and the it's dependencies.
+`$ sudo apt-get install git build-essential gnome-devel`
 
-`$ sudo apt-get install libwxgtk2.8-dev libwxgtk2.8-dbg`
+#### Building wxWidgets
+With recent versions of Ubuntu, I haven't had much luck with the pre-built packages (or they don't exist), so I always end up building wxWidgets from source.  If starting from a fresh install of Ubuntu, the entire process took about 30 minutes on a modest machine.  Here are the required steps to accomplish this:
 
-More information is available at the [wxWidgets wiki](http://wiki.wxwidgets.org/Installing_and_configuring_under_Ubuntu).
-
-TODO:  I know this doesn't work as advertised, but I'm not sure why this is.  I'm looking into it and I'll post step-by-step instructions when I get it sorted out.
+1. Download the [source tarball here](http://wxwidgets.org/downloads/) (2.8.12 or 3.0.0 should both work fine).
+2.  Extract the tarball to your location of choice:
+`$ tar -xjf wxWidgets-3.0.0.tar.bz2
+$ cd wxWidgets-3.0.0
+$ mkdir gtk-build
+$ cd gtk-build
+$ ../configure
+$ make
+$ sudo make install`
 
 You can move on to [building Converter](Developers#Building).
 
