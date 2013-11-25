@@ -43,7 +43,8 @@ With recent versions of Ubuntu, I haven't had much luck with the pre-built packa
 
 1. Download the [source tarball here](http://wxwidgets.org/downloads/) (2.8.12 or 3.0.0 should both work fine).
 2.  Extract the tarball to your location of choice:
-```$ tar -xjf wxWidgets-3.0.0.tar.bz2
+```
+$ tar -xjf wxWidgets-3.0.0.tar.bz2
 
 $ cd wxWidgets-3.0.0
 
@@ -55,7 +56,8 @@ $ ../configure
 
 $ make
 
-$ sudo make install```
+$ sudo make install
+```
 
 You can move on to [building Converter](Developers#Building).
 
