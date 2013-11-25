@@ -33,11 +33,14 @@ After getting wxWidgets built, you'll need to define an environment variable _WX
 Now you're ready to [build Converter](Developers#Building).
 
 ### Linux
+
 Assuming you're using the GNU toolchain, and it is already set up, you just need to install the wxWidgets libraries and headers for your system.  If you're using Debian or Ubuntu, this is easy, just run
 
 `$ sudo apt-get install libwxgtk2.8-dev libwxgtk2.8-dbg`
 
 More information is available at the [wxWidgets wiki](http://wiki.wxwidgets.org/Installing_and_configuring_under_Ubuntu).
+
+TODO:  I know this doesn't work as advertised, but I'm not sure why this is.  I'm looking into it and I'll post step-by-step instructions when I get it sorted out.
 
 You can move on to [building Converter](Developers#Building).
 
