@@ -4,9 +4,7 @@ Unless you're new to GitHub, you probably know what to do here.  It's easy:
 
 ## Prerequisites
 Converter depends on only one 3rd party library:
-* [wxWidgets](http://wxwidgets.org/) (currently using v2.8.12, although anything after 2.8.0 should work OK)
-
-wxWidgets recently released a new major update to version 3.0.0.  I haven't tried linking against it yet, but I did read the changelog, and I don't forsee any major issues.  Converter will probably be built using the new wxWidgets release in the near future.
+* [wxWidgets](http://wxwidgets.org/) (tested with both 2.8.12 and 3.0.0, although anything after 2.8.0 should work OK)
 
 Converter will work with either the ANSI or unicode builds of wxWidgets.
 
@@ -24,7 +22,7 @@ To prevent requiring users to download and install the MSVC++ redistributable, t
 
 As an alternative, you can change the Runtime Library setting in the Converter project to _Multi-threaded DLL (/MD)_, but users will be required to download and install the redistributable package from Microsoft.
 
-Another gotcha, is that Converter was built with MSVC++ 2010.  wxWidgets doesn't ship with MSVC++ project files that can be opened in MSVC++ 2010, so you'll need to download the 2008 version as well, just to convert the projects into a format recognized by the 2010 version.  Sorry.
+Another gotcha, is that Converter was built with MSVC++ 2010.  wxWidgets 2.8.x doesn't ship with MSVC++ project files that can be opened in MSVC++ 2010, so you'll need to download the 2008 version as well, just to convert the projects into a format recognized by the 2010 version.  Sorry.
 
 As for actually building wxWidgets, the [guide at the wxWidgets wiki](http://wiki.wxwidgets.org/Microsoft_Visual_C%2B%2B_Guide) is pretty good.
 
