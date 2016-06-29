@@ -1,6 +1,6 @@
 Welcome to the Converter wiki!
 
-Visit [Sourceforge to download the binaries](https://sourceforge.net/projects/xmlunitconverter/files/).
+[Download the latest version here.](https://github.com/KerryL/Converter/releases/latest)
 
 ![Main Screen](http://i.imgur.com/E5PFBR2.png)
 
